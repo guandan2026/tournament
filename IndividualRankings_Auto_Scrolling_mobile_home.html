@@ -2,7 +2,7 @@
 <html lang="zh">
 <head>
   <meta charset="UTF-8" />
-  <title>Alpha Choice -北美华人健康 2027 掼蛋邀请赛 · 个人成绩展示</title>
+  <title>Alpha Choice -北美华人健康杯  掼蛋邀请赛 · 个人成绩展示</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes" />
   <style>
     :root{
@@ -125,8 +125,6 @@
     .rank-1 .rank-badge{ background:linear-gradient(145deg,#ffd700,#ffef9b); }
     .rank-2 .rank-badge{ background:linear-gradient(145deg,#d9d9d9,#ffffff); }
     .rank-3 .rank-badge{ background:linear-gradient(145deg,#cd7f32,#f0b07a); }
-    .school{ margin:12px 0 10px; font-size:clamp(18px, 3.2vw, 28px); font-weight:900; color:#fff;
-      text-shadow:0 3px 0 rgba(0,0,0,.45), 0 8px 26px rgba(255,215,0,.25); letter-spacing:.5px; }
     .name-pill{
       background:#151515; border:1px solid #2a2a2a; border-radius:12px; padding:10px 12px; color:#eaeaea;
       white-space:normal; word-break:break-word; font-size:clamp(20px, 3.5vw, 35px);
@@ -210,10 +208,9 @@
       .tap-hint{ font-size:.84em; }
 
       .fixed-header col:nth-child(1), table.live col:nth-child(1){ width:10% !important; }
-      .fixed-header col:nth-child(2), table.live col:nth-child(2){ width:24% !important; }
-      .fixed-header col:nth-child(3), table.live col:nth-child(3){ width:36% !important; }
+      .fixed-header col:nth-child(2), table.live col:nth-child(2){ width:60% !important; }
+      .fixed-header col:nth-child(3), table.live col:nth-child(3){ width:15% !important; }
       .fixed-header col:nth-child(4), table.live col:nth-child(4){ width:15% !important; }
-      .fixed-header col:nth-child(5), table.live col:nth-child(5){ width:15% !important; }
 
       .podium{ grid-template-columns:1fr; gap:10px; }
       .poster{ padding:14px 10px; margin:6px auto 12px; }
@@ -302,16 +299,16 @@
   <div class="status"><div id="netDot" class="dot"></div><small id="statusText">连接中…</small></div>
 
   <img id="banner" src="banner.png" alt="Banner" />
-  <h1 id="pageTitle">Alpha Choice -北美华人健康 2027 掼蛋邀请赛 · 个人成绩展示</h1>
+  <h1 id="pageTitle">Alpha Choice -北美华人健康杯  掼蛋邀请赛 · 个人成绩展示</h1>
 
   <!-- 固定表头 -->
   <div class="fixed-header" id="tableHeader">
     <table>
       <colgroup>
-        <col style="width:10%"><col style="width:24%"><col style="width:36%"><col style="width:15%"><col style="width:15%">
+        <col style="width:10%"><col style="width:60%"><col style="width:15%"><col style="width:15%">
       </colgroup>
       <thead><tr>
-        <th>名次</th><th>校友会</th><th>选手</th><th>局分累计</th><th>小分累计</th>
+        <th>名次</th><th>选手</th><th>局分累计</th><th>小分累计</th>
       </tr></thead>
     </table>
   </div>
@@ -330,10 +327,10 @@
     <div class="winners">
       <table class="winners-table">
         <colgroup>
-          <col style="width:32%"><col style="width:38%"><col style="width:15%"><col style="width:15%">
+          <col style="width:70%"><col style="width:15%"><col style="width:15%">
         </colgroup>
         <thead><tr>
-          <th>校友会</th><th>选手姓名</th><th>局分累计</th><th>小分累计</th>
+          <th>选手姓名</th><th>局分累计</th><th>小分累计</th>
         </tr></thead>
         <tbody id="winnersBody"></tbody>
       </table>
@@ -345,13 +342,13 @@
     <div id="scroller" class="scroller">
       <table class="live">
         <colgroup>
-          <col style="width:10%"><col style="width:24%"><col style="width:36%"><col style="width:15%"><col style="width:15%">
+          <col style="width:10%"><col style="width:60%"><col style="width:15%"><col style="width:15%">
         </colgroup>
         <tbody id="tbodyA"></tbody>
       </table>
       <table class="live">
         <colgroup>
-          <col style="width:10%"><col style="width:24%"><col style="width:36%"><col style="width:15%"><col style="width:15%">
+          <col style="width:10%"><col style="width:60%"><col style="width:15%"><col style="width:15%">
         </colgroup>
         <tbody id="tbodyB"></tbody>
       </table>
@@ -648,7 +645,7 @@ function mapRows(data, col){
       if (row.rank===1) tr.classList.add('top-1');
       else if (row.rank===2) tr.classList.add('top-2');
       else if (row.rank===3) tr.classList.add('top-3');
-      [row.rank,row.school,row.name,row.setSum,row.smSum].forEach((v)=>{
+      [row.rank,row.name,row.setSum,row.smSum].forEach((v)=>{
         const td=document.createElement('td'); td.textContent=(v==null||v==='')?'—':String(v); tr.appendChild(td);
       });
       return tr;
@@ -683,8 +680,7 @@ function mapRows(data, col){
       const emoji = rank===1?'🏆':(rank===2?'🥈':'🥉');
       const crown = rank===1?' 👑':'';
       wrap.innerHTML = `
-        <div class="rank-badge">${emoji} 第 ${o.rank} 名</div>
-        <div class="school">${o.school||'—'}${crown}</div>
+        <div class="rank-badge">${emoji} 第 ${o.rank} 名${crown}</div>
         <div class="name-pill">${o.name||'—'}</div>
         <div class="metrics">
           <div class="metric">局分：${o.setSum||'—'}</div>
@@ -708,7 +704,7 @@ function mapRows(data, col){
       winnersBody.innerHTML = '';
       winners.forEach(o=>{
         const tr=document.createElement('tr');
-        [o.school, o.name, o.setSum, o.smSum].forEach(v=>{
+        [o.name, o.setSum, o.smSum].forEach(v=>{
           const td=document.createElement('td'); td.textContent = (v==null||v==='')?'—':String(v); tr.appendChild(td);
         });
         winnersBody.appendChild(tr);
@@ -741,7 +737,7 @@ function mapRows(data, col){
         scroller.style.animationPlayState='paused';
         renderPoster();
       }else if (mode==='winners'){
-        pageTitle.textContent = 'Alpha Choice -北美华人健康 2027 掼蛋邀请赛 · 优胜选手';
+        pageTitle.textContent = 'Alpha Choice -北美华人健康杯  掼蛋邀请赛 · 优胜选手';
         stopParticles();
         posterWrap.style.display='none';
         tableHeader.style.display='none';
